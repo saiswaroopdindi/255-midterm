@@ -31,6 +31,8 @@ The logged run used 891 passenger rows, with 713 in development and 178 in the h
 
 The first scoring attempt stopped before saving metrics. The completed replay kept the original selection, split memberships, and threshold. Training row order differed between attempts. Four development-only robustness folds were reported separately, after model selection. The audit documents the recovery and its limits.
 
+An earlier modeling smoke test used a separate split of the full Titanic CSV and exposed rows later reserved for the hold-out. The current smoke test uses synthetic data. The reported result documents the completed run, with the earlier test exposure and replay differences limiting the strength of the hold-out claim.
+
 - [Narrated walkthrough (MP4)](media/titanic_walkthrough.mp4)
 - [Experiment report](data/artifacts/completed/experiment_report.md) and [metrics, confidence intervals, and fold scores](data/artifacts/completed/metrics.json)
 - [Split manifest](data/artifacts/completed/split_manifest.json), [original plan lock](data/artifacts/plan_lock.json), and [replay audit](data/artifacts/completed/replay_audit.json)
