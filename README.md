@@ -1,4 +1,24 @@
-# Titanic data science agents
+# 255 Midterm · Data science agents
+
+## Adult Income submission
+
+Adult Income is the primary evaluation. The workflow used the official UCI development file to select and fit the model, then opened the separate test file after committing the model plan. The predeclared rule removed 3,818 test rows whose approved predictor profiles matched development. The remaining 12,463 rows were scored once. The locked model reached **0.932 ROC AUC**, **0.848 average precision**, and **0.734 F1**.
+
+- [Narrated Adult Income walkthrough](media/adult_income_walkthrough.mp4) and [transcript](media/adult_income_transcript.md)
+- [Adult Income report](docs/adult-income-report.md) and [independent audit](docs/adult-income-audit.md)
+- [Locked plan, development folds, and final test artifacts](artifacts/adult-income/)
+
+To reproduce the development stage, use Python 3.12 and install [the dependencies](requirements.txt). The following commands run tests and write separate development evidence without opening the official test file.
+
+```bash
+mkdir -p data/raw
+curl -fL https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data -o data/raw/adult.data
+OMP_NUM_THREADS=2 python -m pytest -q tests/test_adult_income.py
+OMP_NUM_THREADS=2 python scripts/adult_income.py prepare \
+  --out data/reproduced/adult --model data/raw/adult-reproduced.joblib
+```
+
+## Archived Titanic experiment
 
 A reproducible binary classification project that predicts Titanic passenger survival from information available before the sinking. The project uses reusable `SKILL.md` contracts for experiment planning, model development, and independent validation.
 
@@ -19,7 +39,7 @@ The fetcher checks the SHA-256 of the upstream Titanic snapshot before it writes
 
 The command above runs the reusable workflow with development cross-validation for selection and writes to a separate directory. The historical submission used a single grouped validation split to select its model. Its plan, replay script, and saved evidence are included below.
 
-## Submitted results
+## Archived Titanic results
 
 | Metric | Dummy baseline, validation | Logistic regression, validation | Logistic regression, hold-out |
 | --- | ---: | ---: | ---: |

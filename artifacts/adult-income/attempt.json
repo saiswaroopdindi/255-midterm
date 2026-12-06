@@ -1,0 +1,8 @@
+{
+  "claimed_utc": "2026-12-06T09:27:48.732617+00:00",
+  "completed_utc": "2026-12-06T09:27:49.368554+00:00",
+  "fitted_model_sha256": "fe8284e06d9217fb7ed527bae6aa3f27a4823f8deef69e8cc22f8422bcfcdbc0",
+  "plan_sha256": "5033d3824ae267ef4b76522a950871d2e63408848efb7eb17bcdce98240ccda7",
+  "state": "completed",
+  "test_artifact_sha256": "07603fe82f49e50805113b389e510dfac87eeffc58ede0787eeba9fd137522ac"
+}
