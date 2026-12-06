@@ -1,0 +1,35 @@
+{
+  "development_artifact_sha256": "81a63c433ed6444e973d86f2580b18b4633872966fbe21f6370fd289ee48bc86",
+  "development_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+  "development_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data",
+  "expected_test_rows": 16281,
+  "fitted_model_sha256": "fe8284e06d9217fb7ed527bae6aa3f27a4823f8deef69e8cc22f8422bcfcdbc0",
+  "locked_utc": "2026-12-06T09:27:33.764384+00:00",
+  "predictors": [
+    "age",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week",
+    "workclass",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "native-country"
+  ],
+  "seed": 255,
+  "selected_model": "hist_gradient_boosting",
+  "selection_rule": "largest mean ROC AUC across three stratified profile-group development folds; lexicographic tie break",
+  "skill_sha256": {
+    "skills/data-science-intake-eda/SKILL.md": "625b2d0a80059b0cbd4462d4f05a2aaf282c7b9a3bb9f2364a0df9c00addb98c",
+    "skills/data-science-modeling/SKILL.md": "596e839e317903b8ca79cdc5e49b6ff7da5d90b5276131a63281f13162d1d9fb",
+    "skills/data-science-orchestrator/SKILL.md": "cc178eb6d8da5785118505307a50458c6c0980cfbf7b6936051e6cfc15ba74a7",
+    "skills/data-science-validator/SKILL.md": "c0bd181511e4a3ad5b70e1af8df2cf512e93f8ac09d289f4a6b764c9433d6033"
+  },
+  "source": "https://archive.ics.uci.edu/dataset/2/adult",
+  "target": "income > $50K",
+  "test_rule": "Exclude official test rows matching any development approved-predictor profile. Retain all remaining official test rows and score the locked winner only.",
+  "test_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test",
+  "threshold": 0.5,
+  "workflow_sha256": "3c55dcd635574eed5db60485be72842bc293b2f9b608b59764335802f6c0df0b"
+}
