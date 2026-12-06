@@ -1,0 +1,24 @@
+{
+  "cv_robustness_only": true,
+  "first_attempt_evidence": "data/artifacts/failed_holdout_run_2026-12-06.txt",
+  "lock_audit": {
+    "byte_identical": true,
+    "original_lock_path": "data/artifacts/plan_lock.json",
+    "original_lock_sha256": "b182548c7bef9e34c167bc6ced8796abb9be5e5d92220281dd7b5f31b59e5b0a",
+    "replayed_lock_path": "data/artifacts/completed/plan_lock_replayed.json",
+    "replayed_lock_sha256": "b182548c7bef9e34c167bc6ced8796abb9be5e5d92220281dd7b5f31b59e5b0a",
+    "semantic_checks": {
+      "holdout_indices_unchanged": true,
+      "original_selection_metrics_preserved": true,
+      "selected_model_unchanged": true,
+      "threshold_unchanged": true,
+      "training_membership_unchanged": true,
+      "holdout_row_order_unchanged": true,
+      "training_row_order_matches_source": false
+    }
+  },
+  "second_attempt_evidence": "data/artifacts/completed/metrics.json",
+  "selection_preserved": true,
+  "fit_order_note": "Training membership matches but fit row order differs; no rerun was made.",
+  "cv_robustness_only": true
+}

@@ -1,0 +1,126 @@
+{
+  "actions": [
+    "Re-read persisted aggregate metrics and split manifest",
+    "Recompute row/profile-hash disjointness",
+    "Re-check provenance, baseline, metrics, holdout guard, and feature allowlist"
+  ],
+  "artifacts": [
+    "data/artifacts/completed/metrics.json",
+    "data/artifacts/completed/split_manifest.json"
+  ],
+  "checks": [
+    {
+      "consequence": "none",
+      "evidence": "metrics.json source hash matches pinned source",
+      "name": "source_checksum",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "validation includes baseline_dummy",
+      "name": "baseline_present",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "validation records multiple metrics",
+      "name": "multi_metric",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "development-only robustness records four fold scores",
+      "name": "fold_variation",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "pipeline containment recorded",
+      "name": "pipeline_guard",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "completed attempt has one aggregate score",
+      "name": "one_attempt_score",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "plan lock precedes holdout feature materialization",
+      "name": "plan_lock_order",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "baseline is validation-only and holdout has one evaluated model",
+      "name": "baseline_validation_only",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "no row-level holdout prediction artifact exists",
+      "name": "no_row_level_holdout_predictions",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "independently recomputed raw-profile hashes are disjoint within every CV fold and from holdout",
+      "name": "manifest_profile_disjointness",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "independently recomputed row-index sets are disjoint within every CV fold and from holdout",
+      "name": "manifest_row_disjointness",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "manifest holdout row count matches aggregate score",
+      "name": "manifest_holdout_count",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "no unsupported group-isolation claim",
+      "name": "no_group_claim",
+      "status": "pass"
+    },
+    {
+      "consequence": "none",
+      "evidence": "feature allowlist excludes deck and label aliases",
+      "name": "raw_allowlist",
+      "status": "pass"
+    }
+  ],
+  "contract": {
+    "content_sha256": "c0bd181511e4a3ad5b70e1af8df2cf512e93f8ac09d289f4a6b764c9433d6033",
+    "path": "skills/data-science-validator/SKILL.md",
+    "role": "validator"
+  },
+  "evidence": [
+    "metrics.json source hash matches pinned source",
+    "validation includes baseline_dummy",
+    "validation records multiple metrics",
+    "development-only robustness records four fold scores",
+    "pipeline containment recorded",
+    "completed attempt has one aggregate score",
+    "plan lock precedes holdout feature materialization",
+    "baseline is validation-only and holdout has one evaluated model",
+    "no row-level holdout prediction artifact exists",
+    "independently recomputed raw-profile hashes are disjoint within every CV fold and from holdout",
+    "independently recomputed row-index sets are disjoint within every CV fold and from holdout",
+    "manifest holdout row count matches aggregate score",
+    "no unsupported group-isolation claim",
+    "feature allowlist excludes deck and label aliases"
+  ],
+  "inputs": [
+    "data/artifacts/completed/metrics.json",
+    "data/artifacts/completed/split_manifest.json",
+    "data/raw/titanic.csv"
+  ],
+  "next_action": "Publish artifacts",
+  "risks": [],
+  "verdict": "go"
+}

@@ -1,0 +1,8 @@
+output=titanic_walkthrough.mp4
+size_mb=2.75
+encoder=imageio-ffmpeg bundled ffmpeg
+ffmpeg=ffmpeg-macos-aarch64-v9.0
+stream_evidence:
+Duration: 00:03:19.41, start: 0.000000, bitrate: 115 kb/s
+Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1920x1080 [SAR 1:1 DAR 16:9], 11 kb/s, 0.03 fps, 25 tbr, 12800 tbn (default)
+Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 22050 Hz, mono, fltp, 106 kb/s (default)

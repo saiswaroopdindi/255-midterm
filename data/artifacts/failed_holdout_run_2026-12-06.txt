@@ -1,0 +1,39 @@
+STATUS: ABORTED / NOT A FINAL SCORE
+COMMAND: .venv/bin/python scripts/run_experiment.py
+DATA: data/raw/titanic.csv
+PLAN_LOCK: data/artifacts/plan_lock.json (selected_model=logistic_regression, threshold=0.5)
+OBSERVED: plan_lock.json and split_manifest.json were written. The selected pipeline was fit on development data and predict_proba was reached on the holdout. Aggregate metrics were computed in memory, then execution was interrupted during bootstrap uncertainty calculation before metrics.json, report, or any row-level predictions were written.
+DECISION: This run is preserved as failure evidence. It must not be described as a completed final holdout evaluation, and its holdout must not be rescored.
+
+TRACEBACK (verbatim from interrupted process):
+Traceback (most recent call last):
+  File "REPO/scripts/run_experiment.py", line 27, in <module>
+    main()
+  File "REPO/scripts/run_experiment.py", line 22, in main
+    summary = MultiAgentOrchestrator(ExperimentConfig(args.data, args.artifacts, seed=args.seed)).run()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "REPO/src/ds_experiment/orchestrator.py", line 101, in run
+    holdout_result, _ = self.reporter.score_holdout_once(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "REPO/src/ds_experiment/agents.py", line 343, in score_holdout_once
+    uncertainty = self._bootstrap_uncertainty(y_holdout.to_numpy(), proba)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "REPO/src/ds_experiment/agents.py", line 355, in _bootstrap_uncertainty
+    sampled = _metric_dict(pd.Series(y_true[idx]), proba[idx])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "REPO/src/ds_experiment/agents.py", line 83, in _metric_dict
+    "recall": float(recall_score(y_true, pred, zero_division=0)),
+  File "ENV/site-packages/sklearn/metrics/_classification.py", line 2833, in recall_score
+    _, r, _, _ = precision_recall_fscore_support(
+  File "ENV/site-packages/sklearn/metrics/_classification.py", line 2149, in precision_recall_fscore_support
+    MCM = multilabel_confusion_matrix(
+  File "ENV/site-packages/sklearn/metrics/_classification.py", line 742, in multilabel_confusion_matrix
+    y_type, present_labels, _, _ = _check_targets(y_true, y_pred)
+  File "ENV/site-packages/sklearn/utils/multiclass.py", line 352, in type_of_target
+    if is_multilabel(y_pred):
+  File "ENV/site-packages/sklearn/utils/multiclass.py", line 179, in is_multilabel
+    warnings.simplefilter("error", VisibleDeprecationWarning)
+  File "ENV/python/warnings.py", line 182, in simplefilter
+    pass
+KeyboardInterrupt
+KeyboardInterrupt
