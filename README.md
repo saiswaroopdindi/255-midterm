@@ -6,6 +6,8 @@
 
 Midterm report: [Word (.docx)](docs/adult-income-midterm.docx) and [PDF](docs/adult-income-midterm.pdf).
 
+Google copies: [Google Docs report](https://docs.google.com/document/d/1na_3RMZJJwRUnFQ_EfO139WlfTbZAbB_/edit?usp=sharing), [PDF on Google Drive](https://drive.google.com/file/d/1uNkDiicDeK2B2Bft1IFmaidxA4EEIS3h/view?usp=sharing), and [255 Midterm Drive folder](https://drive.google.com/drive/folders/1eCz0LpweZ0gWIRIrWiIyzO2M3zMwYNoS?usp=sharing).
+
 Adult Income is the primary evaluation. The workflow used the official UCI development file to select and fit the model, then opened the separate test file after committing the model plan. The predeclared rule removed 3,818 test rows whose approved predictor profiles matched development. The remaining 12,463 rows were scored once. The locked model reached **0.932 ROC AUC**, **0.848 average precision**, and **0.734 F1**.
 
 - [Original narration script](media/adult_income_transcript.md)
