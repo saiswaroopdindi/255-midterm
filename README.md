@@ -2,9 +2,11 @@
 
 ## Adult Income submission
 
+**[Watch my Adult Income walkthrough on Google Drive](https://drive.google.com/file/d/15xLmHtw2dgSrVFIfQJXoS1cDVbx-m_iG/view?usp=sharing)**
+
 Adult Income is the primary evaluation. The workflow used the official UCI development file to select and fit the model, then opened the separate test file after committing the model plan. The predeclared rule removed 3,818 test rows whose approved predictor profiles matched development. The remaining 12,463 rows were scored once. The locked model reached **0.932 ROC AUC**, **0.848 average precision**, and **0.734 F1**.
 
-- [Adult Income walkthrough in my own voice (Google Drive)](https://drive.google.com/file/d/15xLmHtw2dgSrVFIfQJXoS1cDVbx-m_iG/view?usp=sharing) and [original narration script](media/adult_income_transcript.md)
+- [Original narration script](media/adult_income_transcript.md)
 - [Adult Income report](docs/adult-income-report.md) and [independent audit](docs/adult-income-audit.md)
 - [Locked plan, development folds, and final test artifacts](artifacts/adult-income/)
 
